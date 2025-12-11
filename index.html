@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ortak TikTok Paneli v2 — Organik Büyüme</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Ortak <span>TikTok Paneli v2</span></div>
+    <div class="subtitle">Eski videoları canlandırmak ve organik izlenme & beğeni artırmak için analiz ve öneri aracı</div>
+  </header>
+
+  <main class="layout">
+    <!-- Sol: Video girişi & liste -->
+    <section class="panel">
+      <h2>Video Ekle</h2>
+      <form id="videoForm">
+        <label>
+          Video Başlığı
+          <input type="text" id="title" required />
+        </label>
+        <label>
+          İzlenme Sayısı
+          <input type="number" id="views" min="0" required />
+        </label>
+        <label>
+          Beğeni Sayısı
+          <input type="number" id="likes" min="0" required />
+        </label>
+        <label>
+          Paylaşım Saati
+          <input type="time" id="hour" required />
+        </label>
+        <button type="submit">Videoyu Ekle</button>
+      </form>
+
+      <h2 style="margin-top:1.5rem;">Videolarım</h2>
+      <p class="hint">Not: Bu listeye TikTok'taki eski videolarının istatistiklerini giriyorsun. Panel bunlara göre analiz yapacak.</p>
+      <table id="videoTable">
+        <thead>
+          <tr>
+            <th>Başlık</th>
+            <th>İzlenme</th>
+            <th>Beğeni</th>
+            <th>Engagement %</th>
+            <th>Saat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- JS ile doldurulacak -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Orta: Özet & En iyi saat + canlandırma -->
+    <section class="panel">
+      <h2>Hesap Özeti</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Toplam Video</div>
+          <div class="stat-value" id="totalVideos">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Toplam İzlenme</div>
+          <div class="stat-value" id="totalViews">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ortalama Engagement</div>
+          <div class="stat-value" id="avgEngagement">0%</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:1.5rem;">En İyi Paylaşım Saati</h2>
+      <p id="bestHourText">Henüz veri yok. Videolar ekleyince öneri çıkar.</p>
+      <small>Not: Bu saat, girilen videolara göre en yüksek engagement alan saat aralığıdır.</small>
+
+      <h2 style="margin-top:1.5rem;">Eski Video Canlandırma</h2>
+      <label>
+        Video Seç
+        <select id="videoSelect">
+          <option value="">Önce yukarıdan birkaç video ekle</option>
+        </select>
+      </label>
+      <button id="reviveBtn">Yeniden Canlandırma Planı Oluştur</button>
+      <div id="reviveResult" class="revive-box">
+        Eski videon için yapılacaklar listesi burada görünecek.
+      </div>
+    </section>
+
+    <!-- Sağ: Hashtag, fikir, hook üretici -->
+    <section class="panel">
+      <h2>Hashtag Üretici</h2>
+      <label>
+        Video Konusu
+        <input type="text" id="topicInput" placeholder="ör. peyzaj, bahçe, motivasyon, komik" />
+      </label>
+      <button id="generateTags">Hashtag Üret</button>
+      <div id="tagsResult" class="tags-box"></div>
+
+      <h2 style="margin-top:1.5rem;">Video Fikir Üretici</h2>
+      <label>
+        Hedef:
+        <select id="goalSelect">
+          <option value="view">İzlenme artsın</option>
+          <option value="like">Beğeni artsın</option>
+          <option value="follow">Takipçi gelsin</option>
+        </select>
+      </label>
+      <button id="generateIdeas">Fikir Üret</button>
+      <ul id="ideasResult" class="idea-list"></ul>
+
+      <h2 style="margin-top:1.5rem;">Hook & Başlık Önerici</h2>
+      <p class="hint">Hook = Videonun ilk 2–3 saniyesi. İzleyiciyi yakalayan cümle.</p>
+      <button id="hookBtn">Hook / Başlık Öner</button>
+      <div id="hookResult" class="revive-box"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Ortak TikTok Paneli v2 — Bot yok, hesabı riske atmadan organik büyüme için analiz, plan ve içerik önerileri.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
